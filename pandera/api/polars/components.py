@@ -292,7 +292,9 @@ class ParsedColumn(Column):
         ...     "n_words": pa.ParsedColumn(
         ...         int,
         ...         source="body",
-        ...         parser=lambda s: s.str.split(" ").list.len(),
+        ...         parser=lambda s: (
+        ...             s.str.split(" ").list.len().cast(pl.Int64)
+        ...         ),
         ...     ),
         ... })
         >>> schema.validate(pl.DataFrame({"body": ["a b c"]}))
