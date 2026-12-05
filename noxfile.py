@@ -169,7 +169,8 @@ def _testing_requirements(
     # the strategies extra ships a built-in Faker synthesis backend; its tests
     # exercise it, so the strategies env must install the opt-in strategy-faker
     # dependency (kept separate in pyproject so end-user installs stay light).
-    if extra == "strategies":
+    # The pyspark env runs the PySpark data-synthesis tests, which need it too.
+    if extra in ("strategies", "pyspark"):
         _requirements += PYPROJECT["project"]["optional-dependencies"].get(
             "strategy-faker", []
         )

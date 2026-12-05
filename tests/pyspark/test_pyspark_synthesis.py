@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import pytest
 
-pa: Any = pytest.importorskip("pandera.pyspark")
+pytest.importorskip("hypothesis")
+pytest.importorskip("faker")
 
+import pandera.pyspark as pa
 from pandera.api.synthesis.registry import _reset_registry_for_tests
 from pandera.strategies.faker_strategies import faker_backend
 
@@ -22,18 +22,6 @@ def _clean_registry():
         yield
     finally:
         _reset_registry_for_tests()
-
-
-@pytest.fixture(scope="module")
-def spark():
-    from pyspark.sql import SparkSession
-
-    yield SparkSession.getActiveSession() or (
-        SparkSession.builder.master("local[1]")
-        .appName("pandera-data-synthesis-tests")
-        .config("spark.ui.enabled", "false")
-        .getOrCreate()
-    )
 
 
 class _PysparkModel(pa.DataFrameModel):
